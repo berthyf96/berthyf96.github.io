@@ -1,45 +1,87 @@
 ---
-layout: single
-author_profile: true
+layout: default
 ---
 
-{% include base_path %}
+<main id="top">
+  <header class="wrap top hero">
+    <img class="hero__photo" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Portrait of {{ site.author.name }}">
+    <div>
+      <h1 class="hero__name">{{ site.author.name }}</h1>
+      <p class="hero__role">{{ site.author.bio }}</p>
+      <p class="hero__role">Computational Imaging for Science</p>
+      <div class="hero__links">
+        <a class="pill" href="mailto:{{ site.author.email }}">Email</a>
+        <a class="pill" href="https://github.com/{{ site.author.github }}">GitHub</a>
+        <a class="pill" href="{{ '/files/CV.pdf' | relative_url }}">CV</a>
+      </div>
+    </div>
+  </header>
 
-<div>
-  <p>
-    I work on computational imaging for science.
-    In particular, I develop methods for carefully using priors, such as AI and scientific knowledge, to push the limits of conventional optics.
-  </p>
-  <p>
-    I'm currently a Postdoctoral Fellow at MIT and IAIFI, working with Prof. Bill Freeman.
-    I obtained my PhD from Caltech, where I was advised by Prof. Katie Bouman.
-    Previously, I graduated from Princeton University <em>summa cum laude</em>, with a major in Computer Science and minor in Statistics & Machine Learning. 
-  </p>
-  <p><b>I will start as an Assistant Professor of Computer Science at NYU in September 2027. Reach out (berthy [at] mit.edu) if you're interested in joining my group!</b></p>
-</div>
+  <section class="wrap section" id="about" aria-label="About">
+    <div class="about-box">
+      <span class="intro__hello" aria-hidden="true">Hello!</span>
+      <div class="intro">
+        <div class="intro__about">
+          <p class="lede">I work on computational imaging for science.</p>
+          <p>In particular, I develop methods for carefully using priors, such as AI and scientific knowledge, to push the limits of conventional optics.</p>
+          <p>I'm currently a Postdoctoral Fellow at MIT and IAIFI, working with Prof. Bill Freeman. I obtained my PhD from Caltech, where I was advised by Prof. Katie Bouman. Previously, I graduated from Princeton University <em>summa cum laude</em>, with a major in Computer Science and minor in Statistics &amp; Machine Learning.</p>
+          <p class="intro__nyu">I will start as an Assistant Professor of Computer Science at NYU in September 2027. Reach out (berthy [at] mit.edu) if you're interested in joining my group!</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<h2>News</h2>
-<div id='news'>
-  {% for item in site.data.news.main %}
-  <p><strong><font class="new">{{ item.date | markdownify | remove: '<p>' | remove: '</p>'}} </font></strong>{{ item.info | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-  {% endfor %}
-  <a href="#" onclick="hideBlock('news'); showBlock('allnews'); return false;" class="btn btn--inverse">More</a>
-</div>
-<div id='allnews' style="display: none;">
-  {% for item in site.data.news.all %}
-  <p><strong><font class="new">{{ item.date | markdownify | remove: '<p>' | remove: '</p>'}} </font></strong>{{ item.info | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-  {% endfor %}
-  <a href="#" onclick="hideBlock('allnews'); showBlock('news'); return false;" class="btn btn--inverse">Less</a>
-</div>
+  <section class="wrap section" id="news">
+    <div class="section__head">
+      <h2 class="section__title">News</h2>
+      <button class="pill" id="news-more" type="button" aria-expanded="false" aria-controls="news-list">More news</button>
+    </div>
+    <div class="rows rows--news" id="news-list">
+      {% for item in site.data.news.all %}
+      <div class="row{% if forloop.index > 5 %} is-extra{% endif %}">
+        {% assign date_parts = item.date | split: ' ' %}
+        <span class="date"><span class="date__m">{{ date_parts | first }}</span> <span class="date__y">{{ date_parts | last }}</span></span>
+        <span class="row__text">{{ item.info | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
 
-<h2 style="clear: both;" id="publications">Highlighted Publications</h2>
-{% for publication in site.data.publications.highlight %}
-  {% include publication-single-teaser.html %}
-{% endfor %}
-<div style="clear: both;"></div>
+  <section class="wrap section" id="publications">
+    <div class="section__head">
+      <h2 class="section__title">Publications</h2>
+      <div class="pills">
+        <span class="pill pill--dark">Highlighted &middot; {{ site.data.publications.highlight | size }}</span>
+        <a class="pill" href="#more-publications">Other &middot; {{ site.data.publications.other | size }}</a>
+      </div>
+    </div>
+    <div class="cells">
+      {% for publication in site.data.publications.highlight %}
+        {% include publication-single-teaser.html %}
+      {% endfor %}
+    </div>
+  </section>
 
-<h2 style="clear: both;" id="publications">Other Publications</h2>
-{% for publication in site.data.publications.other %}
-  {% include publication-single.html %}
-{% endfor %}
-<div style="clear: both;"></div>
+  <section class="wrap section" id="more-publications">
+    <div class="section__head">
+      <h2 class="section__title">Other papers</h2>
+    </div>
+    <div class="rows">
+      {% for publication in site.data.publications.other %}
+        {% include publication-single.html %}
+      {% endfor %}
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var list = document.getElementById('news-list');
+  var btn = document.getElementById('news-more');
+  btn.addEventListener('click', function () {
+    var open = list.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Less news' : 'More news';
+  });
+})();
+</script>

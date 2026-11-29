@@ -1,19 +1,12 @@
-{% include base_path %}
-
-<div style="clear: both;">
-  <article class="publication__item" itemscope itemtype="http://schema.org/CreativeWork">
-    <div class="publication__item-text" style="width: 100%">
-      <h2 class="publication__item-title" itemprop="headline">
-        {{ publication.title | markdownify }}
-      </h2>
-      <p style="margin-top: -2em;">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-      <p style="margin-top: -1em;">{{ publication.venue | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-      <p style="margin-top: -1em; color: rgb(3, 153, 3)">{{ publication.notes | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-      <p style="margin-top: -1em;">
-        {% for link in publication.links %}
-          {{ link | markdownify | remove: '<p>' | remove: '</p>'}}
-        {% endfor %}
-      </p>
-    </div>
-  </article>
-</div>
+{% comment %} Any other paper: one row of the compact list, led by its year. {% endcomment %}
+<article class="row">
+  <span class="date"><span class="date__y">{{ publication.venue | split: ', ' | last }}</span></span>
+  <div>
+    <h3 class="row__title">{{ publication.title }}</h3>
+    <p class="row__meta">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    <p class="row__venue">{{ publication.venue | split: ', ' | first | markdownify | remove: '<p>' | remove: '</p>' }}{% if publication.notes %}<span class="tags">{% assign award_tags = publication.notes | split: '**' | slice: 1 | first | split: ', ' %}{% for t in award_tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>{% endif %}</p>
+  </div>
+  <div class="row__links">
+    {% for link in publication.links %}{{ link | markdownify | remove: '<p>' | remove: '</p>' }}{% endfor %}
+  </div>
+</article>

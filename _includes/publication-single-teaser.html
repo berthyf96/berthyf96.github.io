@@ -1,36 +1,17 @@
-{% include base_path %}
-
-{% if publication.teaser %}
-  {% capture teaser %}{{ publication.teaser }}{% endcapture %}
-{% endif %}
-
-<div style="clear: both;">
-  <article class="publication__item" itemscope itemtype="http://schema.org/CreativeWork">
-    
-    <div class="publication__item-teaser" style="margin-top: 1em;">
-      {% if publication.teaser %}
-      <img itemprop="image" src=
-        {% if teaser contains "://" %}
-          "{{ teaser }}"
-        {% else %}
-          "{{ teaser | prepend: "/images/" | prepend: base_path }}"
-        {% endif %}
-        alt="">
-        {% endif %}
-    </div>
-    
-    <div class="publication__item-text">
-      <h2 class="publication__item-title" itemprop="headline">
-        {{ publication.title | markdownify }}
-      </h2>
-      <p style="margin-top: -2em;">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-      <p style="margin-top: -1em;">{{ publication.venue | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-      <p style="margin-top: -1em; color: rgb(3, 153, 3)">{{ publication.notes | markdownify | remove: '<p>' | remove: '</p>'}}</p>
-      <p style="margin-top: -1em;">
-        {% for link in publication.links %}
-          {{ link | markdownify | remove: '<p>' | remove: '</p>'}}
-        {% endfor %}
-      </p>
-    </div>
-  </article>
-</div>
+{% comment %} A highlighted paper: one cell of the grid, teaser on the left. {% endcomment %}
+<article class="cell pub">
+  <div class="cell__top">
+    <span class="cell__venue">{{ publication.venue | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+    {% if publication.notes %}<span class="tags">{% assign award_tags = publication.notes | split: '**' | slice: 1 | first | split: ', ' %}{% for t in award_tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>{% endif %}
+  </div>
+  {% if publication.teaser %}
+  <div class="cell__fig"><img src="{% if publication.teaser contains '://' %}{{ publication.teaser }}{% else %}{{ publication.teaser | prepend: '/images/' | relative_url }}{% endif %}" alt="" loading="lazy"></div>
+  {% endif %}
+  <h3 class="cell__title">{{ publication.title }}</h3>
+  <p class="cell__authors">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+  {% assign note_rest = publication.notes | split: '**' | slice: 2 | first | strip %}
+  {% if note_rest != "" and note_rest %}<p class="cell__note">{{ note_rest | remove: '(' | remove: ')' | capitalize }}</p>{% endif %}
+  <div class="cell__links">
+    {% for link in publication.links %}{{ link | markdownify | remove: '<p>' | remove: '</p>' }}{% endfor %}
+  </div>
+</article>
