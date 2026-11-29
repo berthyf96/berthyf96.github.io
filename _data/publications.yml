@@ -5,47 +5,44 @@ highlight:
     notes: "**Highlight**"
     teaser: pidef_teaser.gif
     links:
-      - "[Webpage](https://imaging.cms.caltech.edu/pidef/){: .btn .btn--inverse}"
-      - "[Paper](https://arxiv.org/abs/2602.08029){: .btn .btn--info}"
+      - "[Video](https://youtu.be/dpsHZijwHw4){: .btn .btn--inverse}"
+      - "[PDF](https://arxiv.org/abs/2602.08029){: .btn .btn--info}"
       - "[Code](https://github.com/berthyf96/pidef){: .btn .btn--inverse}"
   - title: "Visual Surface Wave Elastography: Revealing Subsurface Physical Properties via Visible Surface Waves"
     authors: "Alexander C. Ogren\\*, **Berthy T. Feng**\\*, Jihoon Ahn, Katherine L. Bouman, Chiara Daraio"
     venue: "*ICCV*, 2025"
     teaser: vswe_teaser.png
     links:
-      - "[Webpage](https://imaging.cms.caltech.edu/vswe/){: .btn .btn--inverse}"
-      - "[Paper](https://www.arxiv.org/abs/2507.09207){: .btn .btn--info}"
+      - "[Video](https://youtu.be/BjRMelzc0n0?si=PDRkBVXPupMKjbdG){: .btn .btn--inverse}"
+      - "[PDF](https://www.arxiv.org/abs/2507.09207){: .btn .btn--info}"
       - "[Code](https://github.com/aco8ogren/vswe-iccv-2025){: .btn .btn--inverse}"
   - title: "Neural Approximate Mirror Maps for Constrained Diffusion Models"
     authors: "**Berthy T. Feng**, Ricardo Baptista, Katherine L. Bouman"
     venue: "*ICLR*, 2025"
     teaser: namm_teaser.png
     links:
-      - "[Webpage](https://imaging.cms.caltech.edu/namm/){: .btn .btn--inverse}"
-      - "[Paper](https://openreview.net/forum?id=vgZDcUetWS){: .btn .btn--info}"
+      - "[PDF](https://openreview.net/forum?id=vgZDcUetWS){: .btn .btn--info}"
       - "[Code](https://github.com/berthyf96/namm){: .btn .btn--inverse}"
   - title: "Event-horizon-scale Imaging of M87* under Different Assumptions via Deep Generative Image Priors"
     authors: "**Berthy T. Feng**, Katherine L. Bouman, William T. Freeman"
     venue: "*The Astrophysical Journal (ApJ)*, 2024"
     teaser: m87_score_prior_teaser.png
     links:
-      - "[Webpage](http://imaging.cms.caltech.edu/m87_score_prior/){: .btn .btn--inverse}"
-      - "[Paper](https://iopscience.iop.org/article/10.3847/1538-4357/ad737f){: .btn .btn--info}"
+      - "[PDF](https://iopscience.iop.org/article/10.3847/1538-4357/ad737f){: .btn .btn--info}"
   - title: "Variational Bayesian Imaging with an Efficient Surrogate Score-based Prior"
     authors: "**Berthy T. Feng**, Katherine L. Bouman"
     venue: "*Transactions on Machine Learning Research (TMLR)*, 2024" 
     teaser: surrogate_prior_teaser.png
     links:
-      - "[Webpage](http://imaging.cms.caltech.edu/score_prior/){: .btn .btn--inverse}"
-      - "[Paper](https://openreview.net/forum?id=db2pFKVcm1){: .btn .btn--info}"
+      - "[PDF](https://openreview.net/forum?id=db2pFKVcm1){: .btn .btn--info}"
       - "[Code](https://github.com/berthyf96/score_prior){: .btn .btn--inverse}"
   - title: "Score-Based Diffusion Models as Principled Priors for Inverse Imaging"
     authors: "**Berthy T. Feng**, Jamie Smith, Michael Rubinstein, Huiwen Chang, Katherine L. Bouman, William T. Freeman"
     venue: "*ICCV*, 2023" 
     teaser: score_prior_teaser.png
     links:
-      - "[Webpage](http://imaging.cms.caltech.edu/score_prior/){: .btn .btn--inverse}"
-      - "[Paper](https://arxiv.org/abs/2304.11751){: .btn .btn--info}"
+      - "[Video](https://youtu.be/FkPpQ_GDh4Y){: .btn .btn--inverse}"
+      - "[PDF](https://arxiv.org/abs/2304.11751){: .btn .btn--info}"
       - "[Code](https://github.com/berthyf96/score_prior){: .btn .btn--inverse}"
   - title: "Visual Vibration Tomography: Estimating Interior Material Properties from Monocular Video"
     authors: "**Berthy T. Feng**, Alexander C. Ogren, Chiara Daraio, Katherine L. Bouman"
@@ -53,47 +50,67 @@ highlight:
     notes: "**Oral, Best Paper Finalist** (top 1.6% of accepted papers)"
     teaser: vvt_teaser.png
     links:
-      - "[Webpage](http://imaging.cms.caltech.edu/vvt/){: .btn .btn--inverse}"
-      - "[Paper](https://arxiv.org/abs/2104.02735){: .btn .btn--info}"
+      - "[Video](https://youtu.be/7mgWDCwsZuI){: .btn .btn--inverse}"
+      - "[PDF](https://arxiv.org/abs/2104.02735){: .btn .btn--info}"
       - "[Code](https://github.com/berthyf96/visvib-tomography){: .btn .btn--inverse}"
 
 other:
+  - title: "A Differentiable Neural Surrogate for Photon Propagation in Neutrino Telescopes"
+    authors: "Felix J. Yu, **Berthy T. Feng**, Nicholas Kamp, Carlos A. Argüelles"
+    venue: "*NeurIPS Sim2Science Workshop*, 2026"
+    links:
+      - "[PDF](https://arxiv.org/abs/2609.04695){: .btn .btn--info}"
+  - title: "STeP: A Framework for Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors"
+    authors: "Bingliang Zhang, Zihui Wu, **Berthy T. Feng**, Yang Song, Yisong Yue, Katherine L. Bouman"
+    venue: "*Transactions on Machine Learning Research (TMLR)*, 2026"
+    links:
+      - "[PDF](https://arxiv.org/abs/2504.07549){: .btn .btn--info}"
+      - "[Code](https://github.com/zhangbingliang2019/STeP){: .btn .btn--inverse}"
+  - title: "Position-Blind Ptychography: Viability of image reconstruction via data-driven variational inference"
+    authors: "Simon Welker, Lorenz Kuger, Tim Roith, **Berthy T. Feng**, Martin Burger, Timo Gerkmann, Henry Chapman"
+    venue: "*SIAM Journal on Imaging Sciences (SIIMS)*, 2026"
+    links:
+      - "[PDF](https://arxiv.org/abs/2509.25269){: .btn .btn--info}"
+      - "[Code](https://github.com/sp-uhh/PositionBlindPtycho){: .btn .btn--inverse}"
   - title: "U-DAVI: Uncertainty-aware Diffusion-prior-based Amortized Variational Inference for Image Reconstruction"
     authors: Ayush Varney, Katherine L. Bouman, **Berthy T. Feng**
     venue: "*ICASSP*, 2026"
+    links:
+      - "[PDF](https://arxiv.org/abs/2602.11704){: .btn .btn--info}"
   - title: "InverseBench: Benchmarking Plug-and-Play Diffusion Models for Scientific Inverse Problems"
     authors: "Hongkai Zheng, Wenda Chu, Bingliang Zhang, Zihui Wu, Austin Wang, **Berthy T. Feng**, Caifeng Zou, Yu Sun, Nikola Borislavov Kovachki, Zachary E. Ross, Katherine L. Bouman, Yisong Yue"
     venue: "*ICLR*, 2025"
     notes: "**Spotlight** (top 5.1% of submitted papers)"
     links:
-      - "[Paper](https://openreview.net/forum?id=U3PBITXNG6){: .btn .btn--info}"
+      - "[PDF](https://openreview.net/forum?id=U3PBITXNG6){: .btn .btn--info}"
+      - "[Code](https://github.com/devzhk/InverseBench){: .btn .btn--inverse}"
   - title: "Provable Probabilistic Imaging Using Score-Based Generative Priors"
     authors: "Yu Sun, Zihui Wu, Yifan Chen, **Berthy T. Feng**, Katherine L. Bouman"
     venue: "*IEEE Transactions on Computational Imaging (TCI)*, 2024"
     links:
-      - "[Paper](https://ieeexplore.ieee.org/abstract/document/10645293){: .btn .btn--info}"
+      - "[PDF](https://ieeexplore.ieee.org/abstract/document/10645293){: .btn .btn--info}"
   - title: "Score-based Diffusion Models for Photoacoustic Tomography Image Reconstruction"
     authors: "Sreemanti Dey, Snigdha Saha, **Berthy T. Feng**, Manxiu Cui, Laure Delisle, Oscar Leong, Lihong V. Wang, Katherine L. Bouman"
     venue: "*ICASSP*, 2024"
     links:
-      - "[Paper](https://ieeexplore.ieee.org/abstract/document/10447579){: .btn .btn--info}"
+      - "[PDF](https://ieeexplore.ieee.org/abstract/document/10447579){: .btn .btn--info}"
   - title: "Gaussian process regression as a surrogate model for the computation of dispersion relations"
     authors: "Alexander C. Ogren, **Berthy T. Feng**, Katherine L. Bouman, Chiara Daraio"
     venue: "*Computer Methods in Applied Mechanics and Engineering (CMAME)*, 2024"
     links:
-      - "[Paper](https://www.sciencedirect.com/science/article/abs/pii/S0045782523007843){: .btn .btn--info}"
+      - "[PDF](https://www.sciencedirect.com/science/article/abs/pii/S0045782523007843){: .btn .btn--info}"
   - title: "Towards Unique and Informative Captioning of Images"
     authors: "Zeyu Wang, **Berthy T. Feng**, Karthik Narasimhan, Olga Russakovsky"
     venue: "*ECCV*, 2020"
     teaser: eccv20_captioning_teaser.png
     links:
-      - "[Paper](http://www.ecva.net/papers/eccv_2020/papers_ECCV/html/350_ECCV_2020_paper.php){: .btn .btn--info}"
+      - "[PDF](http://www.ecva.net/papers/eccv_2020/papers_ECCV/html/350_ECCV_2020_paper.php){: .btn .btn--info}"
       - "[Code](https://github.com/princetonvisualai/SPICE-U){: .btn .btn--inverse}"
   - title: "Learning Bandwidth Expansion Using Perceptually-Motivated Loss"
     authors: "**Berthy T. Feng**, Zeyu Jin, Jiaqi Su, Adam Finkelstein"
     venue: "*ICASSP*, 2019"
     teaser: icassp19_teaser.png
     links:
-      - "[Paper](https://pixl.cs.princeton.edu/pubs/Feng_2019_LBE/Feng_2019_bwe.pdf){: .btn .btn--info}"
+      - "[PDF](https://pixl.cs.princeton.edu/pubs/Feng_2019_LBE/Feng_2019_bwe.pdf){: .btn .btn--info}"
       - "[Code](https://github.com/berthyf96/bwe_fftnet){: .btn .btn--inverse}"
  
