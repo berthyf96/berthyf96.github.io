@@ -10,7 +10,7 @@ highlight:
       - "[Code](https://github.com/berthyf96/pidef){: .btn .btn--inverse}"
   - title: "Visual Surface Wave Elastography: Revealing Subsurface Physical Properties via Visible Surface Waves"
     authors: "Alexander C. Ogren\\*, **Berthy T. Feng**\\*, Jihoon Ahn, Katherine L. Bouman, Chiara Daraio"
-    author_note: "*denotes equal contribution"
+    author_note: "*equal contribution"
     venue: "*ICCV*, 2025"
     teaser: vswe_teaser.png
     links:
