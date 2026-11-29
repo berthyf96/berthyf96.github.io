@@ -10,6 +10,7 @@ highlight:
       - "[Code](https://github.com/berthyf96/pidef){: .btn .btn--inverse}"
   - title: "Visual Surface Wave Elastography: Revealing Subsurface Physical Properties via Visible Surface Waves"
     authors: "Alexander C. Ogren\\*, **Berthy T. Feng**\\*, Jihoon Ahn, Katherine L. Bouman, Chiara Daraio"
+    author_note: "*denotes equal contribution"
     venue: "*ICCV*, 2025"
     teaser: vswe_teaser.png
     links:
@@ -47,7 +48,7 @@ highlight:
   - title: "Visual Vibration Tomography: Estimating Interior Material Properties from Monocular Video"
     authors: "**Berthy T. Feng**, Alexander C. Ogren, Chiara Daraio, Katherine L. Bouman"
     venue: "*CVPR*, 2022" 
-    notes: "**Oral, Best Paper Finalist** (top 1.6% of accepted papers)"
+    notes: "**Best Paper Finalist** (top 1.6% of accepted papers)"
     teaser: vvt_teaser.png
     links:
       - "[Video](https://youtu.be/7mgWDCwsZuI){: .btn .btn--inverse}"

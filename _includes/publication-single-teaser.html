@@ -5,13 +5,14 @@
     {% if publication.notes %}<span class="tags">{% assign award_tags = publication.notes | split: '**' | slice: 1 | first | split: ', ' %}{% for t in award_tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>{% endif %}
   </div>
   {% if publication.teaser %}
-  <div class="cell__fig"><img src="{% if publication.teaser contains '://' %}{{ publication.teaser }}{% else %}{{ publication.teaser | prepend: '/images/' | relative_url }}{% endif %}" alt="" loading="lazy"></div>
+  {% capture fig_src %}{% if publication.teaser contains '://' %}{{ publication.teaser }}{% else %}{{ publication.teaser | prepend: '/images/' | relative_url }}{% endif %}{% endcapture %}
+  <div class="cell__fig"><a class="zoom" href="{{ fig_src }}" aria-label="View the full-size figure for {{ publication.title | escape }}"><img src="{{ fig_src }}" alt="" loading="lazy"></a></div>
   {% endif %}
   <h3 class="cell__title">{{ publication.title }}</h3>
-  <p class="cell__authors">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+  <p class="cell__authors">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>' }}{% if publication.author_note %}<span class="author-note">{{ publication.author_note | escape }}</span>{% endif %}</p>
   {% assign note_rest = publication.notes | split: '**' | slice: 2 | first | strip %}
   {% if note_rest != "" and note_rest %}<p class="cell__note">{{ note_rest | remove: '(' | remove: ')' | capitalize }}</p>{% endif %}
   <div class="cell__links">
-    {% for link in publication.links %}{{ link | markdownify | remove: '<p>' | remove: '</p>' }}{% endfor %}
+    {% include publication-links.html %}
   </div>
 </article>

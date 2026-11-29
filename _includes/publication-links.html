@@ -1,0 +1,5 @@
+{% comment %} A paper's link buttons, always PDF, then Video, then Code; any other label follows in data order.
+   Each known link gets data-kind="pdf|video|code", which the stylesheet uses to draw its icon. {% endcomment %}
+{% assign link_order = "[PDF]|[Video]|[Code]" | split: "|" %}
+{% for label in link_order %}{% for link in publication.links %}{% assign head = link | slice: 0, label.size %}{% if head == label %}{% assign kind = label | remove: '[' | remove: ']' | downcase | prepend: '<a data-kind="' | append: '" ' %}{{ link | markdownify | remove: '<p>' | remove: '</p>' | replace: '<a ', kind }}{% endif %}{% endfor %}{% endfor %}
+{% for link in publication.links %}{% assign known = false %}{% for label in link_order %}{% assign head = link | slice: 0, label.size %}{% if head == label %}{% assign known = true %}{% endif %}{% endfor %}{% unless known %}{{ link | markdownify | remove: '<p>' | remove: '</p>' }}{% endunless %}{% endfor %}

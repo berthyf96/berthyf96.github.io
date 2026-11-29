@@ -1,12 +1,11 @@
-{% comment %} Any other paper: one row of the compact list, led by its year. {% endcomment %}
-<article class="row">
-  <span class="date"><span class="date__y">{{ publication.venue | split: ', ' | last }}</span></span>
+{% comment %} Any other paper: one entry in its year's group of the compact list. {% endcomment %}
+<article class="paper">
   <div>
     <h3 class="row__title">{{ publication.title }}</h3>
-    <p class="row__meta">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    <p class="row__meta">{{ publication.authors | markdownify | remove: '<p>' | remove: '</p>' }}{% if publication.author_note %}<span class="author-note">{{ publication.author_note | escape }}</span>{% endif %}</p>
     <p class="row__venue">{{ publication.venue | split: ', ' | first | markdownify | remove: '<p>' | remove: '</p>' }}{% if publication.notes %}<span class="tags">{% assign award_tags = publication.notes | split: '**' | slice: 1 | first | split: ', ' %}{% for t in award_tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>{% endif %}</p>
   </div>
   <div class="row__links">
-    {% for link in publication.links %}{{ link | markdownify | remove: '<p>' | remove: '</p>' }}{% endfor %}
+    {% include publication-links.html %}
   </div>
 </article>
