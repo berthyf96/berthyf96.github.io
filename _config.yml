@@ -41,8 +41,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - LICENSE
-  - assets/js/plugins
-  - assets/js/vendor
   - node_modules
   - package.json
   - vendor
@@ -80,7 +78,6 @@ defaults:
       type: pages
     values:
       layout: single
-      author_profile: true
 
 
 # Outputting
